@@ -106,11 +106,4 @@ Below are the main user flows and where the implementation lives.
 
 - **Notifications**: `notification-service` stores notifications; `NotificationController.broadcast()` and `createNotification()` are used by owner/user flows. Owners use the broadcast endpoint to send system-wide announcements.
 
----
 
-If you want, I can:
-- add sequence diagrams (mermaid) for each flow,
-- produce a README-style condensed quickstart, or
-- extract Javadoc-style function summaries into a `docs/` folder.
-
-Project documentation file created: [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md#L1-L400)
