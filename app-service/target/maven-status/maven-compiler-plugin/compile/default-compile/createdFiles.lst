@@ -1,0 +1,12 @@
+com\playstore\app\entity\App.class
+com\playstore\app\dto\AppDto.class
+com\playstore\app\exception\GlobalExceptionHandler.class
+com\playstore\app\repository\AppRepository.class
+com\playstore\app\AppApplication.class
+com\playstore\app\dto\AppDto$AppDtoBuilder.class
+com\playstore\app\exception\ResourceNotFoundException.class
+com\playstore\app\service\AppService.class
+com\playstore\app\controller\AppController.class
+com\playstore\app\service\AppServiceImpl.class
+com\playstore\app\entity\App$AppBuilder.class
+com\playstore\app\config\OpenApiConfig.class

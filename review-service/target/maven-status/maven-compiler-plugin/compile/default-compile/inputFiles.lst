@@ -1,0 +1,11 @@
+E:\app_store\review-service\src\main\java\com\playstore\review\service\ReviewService.java
+E:\app_store\review-service\src\main\java\com\playstore\review\service\ReviewServiceImpl.java
+E:\app_store\review-service\src\main\java\com\playstore\review\ReviewApplication.java
+E:\app_store\review-service\src\main\java\com\playstore\review\controller\ReviewController.java
+E:\app_store\review-service\src\main\java\com\playstore\review\dto\ReviewDto.java
+E:\app_store\review-service\src\main\java\com\playstore\review\repository\ReviewRepository.java
+E:\app_store\review-service\src\main\java\com\playstore\review\exception\GlobalExceptionHandler.java
+E:\app_store\review-service\src\main\java\com\playstore\review\entity\Review.java
+E:\app_store\review-service\src\main\java\com\playstore\review\client\AppServiceClient.java
+E:\app_store\review-service\src\main\java\com\playstore\review\exception\ResourceNotFoundException.java
+E:\app_store\review-service\src\main\java\com\playstore\review\config\OpenApiConfig.java

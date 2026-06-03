@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+    <title>Play Store Premium Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Auth Portal (Visible when not logged in) -->
+    <div id="auth-container" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <i class="fa-solid fa-play logo-icon"></i>
+                <h1>Play Store <span>Pro</span></h1>
+            </div>
+            <div class="auth-tabs">
+                <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                <button id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+            </div>
+            
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="input-group">
+                    <label for="auth-username"><i class="fa-regular fa-user"></i> Username</label>
+                    <input type="text" id="auth-username" required placeholder="Enter username">
+                </div>
+                <div class="input-group" id="email-group" style="display: none;">
+                    <label for="auth-email"><i class="fa-regular fa-envelope"></i> Email</label>
+                    <input type="email" id="auth-email" placeholder="Enter email">
+                </div>
+                <div class="input-group">
+                    <label for="auth-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="auth-password" required placeholder="Enter password">
+                </div>
+                <div class="input-group">
+                    <label for="auth-role"><i class="fa-solid fa-users-gear"></i> Portal Access</label>
+                    <select id="auth-role">
+                        <option value="USER">User / App Consumer</option>
+                        <option value="OWNER">Developer / App Owner</option>
+                    </select>
+                </div>
+                <button type="submit" id="auth-submit-btn" class="primary-btn">Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+            </form>
+            <div id="auth-message" class="auth-error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Core App Dashboard (Visible when logged in) -->
+    <div id="dashboard-container" class="dashboard-wrapper" style="display: none;">
+        <!-- Top Navigation -->
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-play header-logo-icon"></i>
+                <h2>Play Store <span class="badge" id="user-role-badge">USER</span></h2>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+                
+                <div class="notification-dropdown-wrapper">
+                    <button class="icon-btn" onclick="toggleNotificationPanel()" title="System Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-count" id="notif-count">0</span>
+                    </button>
+                    <!-- Notification Tray panel -->
+                    <div id="notification-panel" class="notification-panel">
+                        <div class="panel-header">
+                            <h3>Inbox Alerts</h3>
+                            <button onclick="refreshNotifications()" class="text-btn"><i class="fa-solid fa-rotate"></i></button>
+                        </div>
+                        <div class="panel-content" id="notification-list">
+                            <p class="empty-state">No new alerts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-profile">
+                    <div class="profile-avatar" id="avatar-letter">U</div>
+                    <div class="profile-details">
+                        <h4 id="user-display-name">Guest User</h4>
+                        <p id="user-display-email">guest@playstore.com</p>
+                    </div>
+                </div>
+
+                <button class="logout-btn" onclick="handleLogout()" title="Logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <div class="dashboard-main">
+            
+            <!-- Dynamic Panel: User View -->
+            <section id="panel-user" class="panel-container">
+                <!-- Search & Filters Toolbar -->
+                <div class="toolbar">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="app-search-input" placeholder="Search applications, utilities..." oninput="handleSearchSuggestions()">
+                        <button onclick="triggerSearch()" class="search-btn">Search</button>
+                    </div>
+                    <div class="filters">
+                        <select id="category-filter" onchange="applyCategoryFilter()">
+                            <option value="">All Categories</option>
+                            <option value="Games">Games</option>
+                            <option value="Productivity">Productivity</option>
+                            <option value="Education">Education</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Social">Social Media</option>
+                        </select>
+                        <select id="rating-filter" onchange="applyRatingFilter()">
+                            <option value="">Any Rating</option>
+                            <option value="4.5">★ 4.5 & Up</option>
+                            <option value="4.0">★ 4.0 & Up</option>
+                            <option value="3.0">★ 3.0 & Up</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Trending / Highlights Grid -->
+                <div class="highlights-section">
+                    <div class="highlight-column">
+                        <h3><i class="fa-solid fa-fire trending-icon"></i> Trending Apps</h3>
+                        <div class="mini-app-list" id="trending-list">
+                            <!-- JS loaded -->
+                        </div>
+                    </div>
+                    <div class="highlight-column">
+                        <h3><i class="fa-solid fa-clock-rotate-left recent-icon"></i> Recently Updated</h3>
+                        <div class="mini-app-list" id="recent-list">
+                            <!-- JS loaded -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Catalog Grid -->
+                <div class="catalog-header">
+                    <h3>Explore Applications</h3>
+                    <div class="pagination-controls">
+                        <button id="prev-page-btn" onclick="changePage(-1)" class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="page-indicator">Page 1</span>
+                        <button id="next-page-btn" onclick="changePage(1)" class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="app-grid" id="catalog-app-grid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Dynamic Panel: Owner Developer View -->
+            <section id="panel-owner" class="panel-container" style="display: none;">
+                <div class="dev-header">
+                    <div>
+                        <h2>Developer Console</h2>
+                        <p>Upload, update, restrict and manage distribution of your application portfolios.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openAddAppModal()"><i class="fa-solid fa-circle-plus"></i> Register New App</button>
+                </div>
+
+                <!-- Developer Apps Grid -->
+                <h3 class="section-title">Your Application Catalog</h3>
+                <div class="owner-apps-grid" id="owner-app-grid">
+                    <!-- Owner Apps rendered dynamically -->
+                </div>
+
+                <h3 class="section-title" style="margin-top: 40px;">Recent Feedback Across Apps</h3>
+                <div class="reviews-list" id="global-reviews-list">
+                    <p class="empty-state">No feedback available yet.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- App Detail Modal -->
+    <div id="app-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card scale-up">
+            <div class="modal-header">
+                <h2 id="modal-app-name">App Details</h2>
+                <button onclick="closeAppModal()" class="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-app-info">
+                    <div class="modal-app-logo"><i class="fa-solid fa-cube"></i></div>
+                    <div class="modal-app-meta">
+                        <h3 id="modal-title">App Name</h3>
+                        <p id="modal-category" class="category-pill">Category</p>
+                        <div class="rating-display">
+                            <span id="modal-rating-stars">★★★★★</span>
+                            <span id="modal-rating-val">4.5</span>
+                        </div>
+                        <p class="meta-item">Version: <strong id="modal-version">1.0.0</strong></p>
+                        <p class="meta-item">Downloads: <strong id="modal-downloads">0</strong></p>
+                    </div>
+                </div>
+                
+                <div class="modal-description">
+                    <h4>Description</h4>
+                    <p id="modal-desc-text">This is the description of the app.</p>
+                </div>
+
+                <!-- Review Section -->
+                <div class="reviews-section">
+                    <h4>User Reviews & Feedback</h4>
+                    
+                    <!-- Write a review form (USER role only) -->
+                    <form id="write-review-form" onsubmit="handleReviewSubmit(event)" style="display: none;">
+                        <h5>Add Your Review</h5>
+                        <div class="rating-input">
+                            <span class="rating-label">Rating:</span>
+                            <div class="stars-input">
+                                <input type="radio" id="star5" name="review-rating" value="5" required><label for="star5" title="5 stars">★</label>
+                                <input type="radio" id="star4" name="review-rating" value="4"><label for="star4" title="4 stars">★</label>
+                                <input type="radio" id="star3" name="review-rating" value="3"><label for="star3" title="3 stars">★</label>
+                                <input type="radio" id="star2" name="review-rating" value="2"><label for="star2" title="2 stars">★</label>
+                                <input type="radio" id="star1" name="review-rating" value="1"><label for="star1" title="1 star">★</label>
+                            </div>
+                        </div>
+                        <textarea id="review-comment" required placeholder="Write your honest comments about this application..."></textarea>
+                        <button type="submit" class="secondary-btn">Submit Feedback</button>
+                    </form>
+
+                    <!-- Reviews List -->
+                    <div class="reviews-list" id="modal-reviews-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" id="modal-action-footer">
+                <button class="download-action-btn" id="modal-download-btn"><i class="fa-solid fa-cloud-arrow-down"></i> Install Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit App Modal (Owner Only) -->
+    <div id="dev-app-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card dev-modal scale-up">
+            <div class="modal-header">
+                <h2 id="dev-modal-title">Publish Application</h2>
+                <button onclick="closeDevAppModal()" class="close-modal-btn">&times;</button>
+            </div>
+            <form id="dev-app-form" onsubmit="handleDevAppSubmit(event)">
+                <input type="hidden" id="dev-app-id">
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="dev-app-name">Application Name</label>
+                        <input type="text" id="dev-app-name" required placeholder="e.g. Candy Crush Pro">
+                    </div>
+                    <div class="input-group">
+                        <label for="dev-app-category">Category</label>
+                        <select id="dev-app-category">
+                            <option value="Games">Games</option>
+                            <option value="Productivity">Productivity</option>
+                            <option value="Education">Education</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Social">Social Media</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="dev-app-version">Initial Version</label>
+                        <input type="text" id="dev-app-version" required placeholder="e.g. 1.0.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="dev-app-desc">Description</label>
+                        <textarea id="dev-app-desc" required placeholder="Provide an engaging detailed overview of your application..."></textarea>
+                    </div>
+                    <div class="input-group checkbox-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dev-app-visibility" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="checkbox-label">Visible on Public App Store Catalog</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="primary-btn" id="dev-form-submit-btn">Publish <i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announce-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card dev-modal scale-up">
+            <div class="modal-header">
+                <h2>Announce App Update</h2>
+                <button onclick="closeAnnounceModal()" class="close-modal-btn">&times;</button>
+            </div>
+            <form id="announce-form" onsubmit="handleAnnounceSubmit(event)">
+                <input type="hidden" id="announce-app-id">
+                <div class="modal-body">
+                    <p class="announce-desc">This announcement will trigger system-wide email simulation and push alerts to all registered user accounts.</p>
+                    <div class="input-group">
+                        <label for="announce-version">New Version Release</label>
+                        <input type="text" id="announce-version" required placeholder="e.g. 1.1.0">
+                    </div>
+                    <div class="input-group">
+                        <label for="announce-msg">Developer Log / Update Notes</label>
+                        <textarea id="announce-msg" required placeholder="Detail the improvements, bug fixes, or new levels added in this version release..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="primary-btn">Broadcast Update <i class="fa-solid fa-bullhorn"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Global Loader Overlay -->
+    <div id="global-loader" class="loader-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js?v=1.0.1"></script>
+</body>
+</html>

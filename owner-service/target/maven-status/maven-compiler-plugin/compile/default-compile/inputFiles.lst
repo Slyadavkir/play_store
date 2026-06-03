@@ -1,0 +1,15 @@
+E:\app_store\owner-service\src\main\java\com\playstore\owner\controller\OwnerController.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\service\OwnerService.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\service\OwnerServiceImpl.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\exception\GlobalExceptionHandler.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\exception\ResourceNotFoundException.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\repository\OwnerRepository.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\client\ReviewServiceClient.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\entity\Owner.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\client\NotificationServiceClient.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\config\SecurityConfig.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\dto\OwnerDto.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\config\OpenApiConfig.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\OwnerApplication.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\security\JwtUtils.java
+E:\app_store\owner-service\src\main\java\com\playstore\owner\client\AppServiceClient.java

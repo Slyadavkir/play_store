@@ -1,0 +1,17 @@
+com\playstore\owner\entity\Owner.class
+com\playstore\owner\repository\OwnerRepository.class
+com\playstore\owner\client\ReviewServiceClient.class
+com\playstore\owner\dto\OwnerDto$OwnerDtoBuilder.class
+com\playstore\owner\OwnerApplication.class
+com\playstore\owner\exception\ResourceNotFoundException.class
+com\playstore\owner\entity\Owner$OwnerBuilder.class
+com\playstore\owner\service\OwnerService.class
+com\playstore\owner\controller\OwnerController.class
+com\playstore\owner\config\SecurityConfig.class
+com\playstore\owner\dto\OwnerDto.class
+com\playstore\owner\client\AppServiceClient.class
+com\playstore\owner\exception\GlobalExceptionHandler.class
+com\playstore\owner\config\OpenApiConfig.class
+com\playstore\owner\service\OwnerServiceImpl.class
+com\playstore\owner\client\NotificationServiceClient.class
+com\playstore\owner\security\JwtUtils.class

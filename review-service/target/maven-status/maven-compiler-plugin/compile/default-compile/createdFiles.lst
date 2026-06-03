@@ -1,0 +1,13 @@
+com\playstore\review\dto\ReviewDto$ReviewDtoBuilder.class
+com\playstore\review\client\AppServiceClient.class
+com\playstore\review\config\OpenApiConfig.class
+com\playstore\review\entity\Review$ReviewBuilder.class
+com\playstore\review\entity\Review.class
+com\playstore\review\exception\ResourceNotFoundException.class
+com\playstore\review\service\ReviewServiceImpl.class
+com\playstore\review\controller\ReviewController.class
+com\playstore\review\repository\ReviewRepository.class
+com\playstore\review\dto\ReviewDto.class
+com\playstore\review\exception\GlobalExceptionHandler.class
+com\playstore\review\service\ReviewService.class
+com\playstore\review\ReviewApplication.class

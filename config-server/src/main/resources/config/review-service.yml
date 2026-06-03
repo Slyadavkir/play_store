@@ -1,0 +1,3 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_REVIEW_URL:jdbc:mysql://localhost:3306/reviewsdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}

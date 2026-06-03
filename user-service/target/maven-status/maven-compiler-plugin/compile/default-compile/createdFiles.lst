@@ -1,0 +1,17 @@
+com\playstore\user\entity\User.class
+com\playstore\user\repository\UserRepository.class
+com\playstore\user\exception\ResourceNotFoundException.class
+com\playstore\user\dto\UserDto.class
+com\playstore\user\client\ReviewServiceClient.class
+com\playstore\user\UserApplication.class
+com\playstore\user\client\NotificationServiceClient.class
+com\playstore\user\security\JwtUtils.class
+com\playstore\user\config\OpenApiConfig.class
+com\playstore\user\config\SecurityConfig.class
+com\playstore\user\controller\UserController.class
+com\playstore\user\exception\GlobalExceptionHandler.class
+com\playstore\user\service\UserServiceImpl.class
+com\playstore\user\client\AppServiceClient.class
+com\playstore\user\entity\User$UserBuilder.class
+com\playstore\user\service\UserService.class
+com\playstore\user\dto\UserDto$UserDtoBuilder.class

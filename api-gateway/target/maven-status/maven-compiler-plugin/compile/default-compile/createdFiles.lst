@@ -1,0 +1,2 @@
+com\playstore\gateway\ApiGatewayApplication.class
+com\playstore\gateway\filter\JwtAuthFilter.class

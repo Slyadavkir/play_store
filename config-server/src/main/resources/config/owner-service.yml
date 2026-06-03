@@ -1,0 +1,3 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_OWNER_URL:jdbc:mysql://localhost:3306/ownersdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
